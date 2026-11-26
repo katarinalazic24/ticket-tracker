@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Ticket Tracker</title>
+        <link rel="stylesheet" href="css/styles.css">
+    </head>
+    <body>
+        <header class="header">
+            <h1>TICKET TRACKER</h1>
+            <p>Create, track and resolve tickets</p>
+        </header>
+        <main class="layout">
+            <section class="panel" aria-labelledby="list-title">
+                <h2 id="list-title">TICKETS PREVIEW</h2>
+                <ul class="ticket-list">
+                    <li>
+                        <article class="ticket" data-id="t_1">
+                            <div class="ticket__header">
+                                <h3 class="ticket__title">Login page returns 500</h3>
+                                <div class="badges">
+                                    <span class="badge badge--open">open</span>
+                                    <span class="badge badge--critical">critical</span>
+                                </div>
+                            </div>
+                            <p class="ticket__description">Steps to reproduce: open /login and submit valid credentials.</p>
+                            <p class="ticket__meta">Assignee: Marko. Created: <time datetime="2026-11-26">26 Nov 2026</time></p>
+                            <div class="ticket__actions">
+                                <button type="button" class="btn" data-action="edit" aria-label="Edit ticket: Login page returns 500">Edit</button>
+                                <button type="button" class="btn btn--danger" data-action="delete" aria-label="Delete ticket: Login page returns 500">Delete</button>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="ticket" data-id="t_2">
+                            <div class="ticket__header">
+                                <h3 class="ticket__title">Printer on floor 3 does not print</h3>
+                                <div class="badges">
+                                    <span class="badge badge--in_progress">in progress</span>
+                                    <span class="badge badge--medium">medium</span>
+                                </div>
+                            </div>
+                            <p class="ticket__description">Print jobs stay in the queue and never finish.</p>
+                            <p class="ticket__meta">Assignee: Ana. Created: <time datetime="2026-11-25">25 Nov 2026</time></p>
+                            <div class="ticket__actions">
+                                <button type="button" class="btn" data-action="edit" aria-label="Edit ticket: Printer on floor 3 does not print">Edit</button>
+                                <button type="button" class="btn btn--danger" data-action="delete" aria-label="Delete ticket: Printer on floor 3 does not print">Delete</button>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="ticket" data-id="t_3">
+                            <div class="ticket__header">
+                                <h3 class="ticket__title">Request access to shared drive</h3>
+                                <div class="badges">
+                                    <span class="badge badge--resolved">resolved</span>
+                                    <span class="badge badge--low">low</span>
+                                </div>
+                            </div>
+                            <p class="ticket__description">New team member needs read access to the Finance folder.</p>
+                            <p class="ticket__meta">Assignee: Nikola. Created: <time datetime="2026-11-24">24 Nov 2026</time></p>
+                            <div class="ticket__actions">
+                                <button type="button" class="btn" data-action="edit" aria-label="Edit ticket: Request access to shared drive">Edit</button>
+                                <button type="button" class="btn btn--danger" data-action="delete" aria-label="Delete ticket: Request access to shared drive">Delete</button>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="ticket" data-id="t_4">
+                            <div class="ticket__header">
+                                <h3 class="ticket__title">Email signature shows wrong phone number</h3>
+                                <div class="badges">
+                                    <span class="badge badge--closed">closed</span>
+                                    <span class="badge badge--low">low</span>
+                                </div>
+                            </div>
+                            <p class="ticket__description">Signature template updated by the IT team.</p>
+                            <p class="ticket__meta">Assignee: Jovana. Created: <time datetime="2026-11-24">24 Nov 2026</time></p>
+                            <div class="ticket__actions">
+                                <button type="button" class="btn" data-action="edit" aria-label="Edit ticket: Email signature shows wrong phone number">Edit</button>
+                                <button type="button" class="btn btn--danger" data-action="delete" aria-label="Delete ticket: Email signature shows wrong phone number">Delete</button>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="ticket" data-id="t_5">
+                            <div class="ticket__header">
+                                <h3 class="ticket__title">VPN disconnects every 10 minutes</h3>
+                                <div class="badges">
+                                    <span class="badge badge--open">open</span>
+                                    <span class="badge badge--high">high</span>
+                                </div>
+                            </div>
+                            <p class="ticket__description">Happens only when working from home on Wi-Fi.</p>
+                            <p class="ticket__meta">Assignee: Unassigned. Created: <time datetime="2026-11-21">21 Nov 2026</time></p>
+                            <div class="ticket__actions">
+                                <button type="button" class="btn" data-action="edit" aria-label="Edit ticket: VPN disconnects every 10 minutes">Edit</button>
+                                <button type="button" class="btn btn--danger" data-action="delete" aria-label="Delete ticket: VPN disconnects every 10 minutes">Delete</button>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="ticket" data-id="t_6">
+                            <div class="ticket__header">
+                                <h3 class="ticket__title">Database server is out of disk space</h3>
+                                <div class="badges">
+                                    <span class="badge badge--in_progress">in progress</span>
+                                    <span class="badge badge--critical">critical</span>
+                                </div>
+                            </div>
+                            <p class="ticket__description">Backups are failing and the application slows down during peak hours.</p>
+                            <p class="ticket__meta">Assignee: Milica. Created: <time datetime="2026-11-24">24 Nov 2026</time></p>
+                            <div class="ticket__actions">
+                                <button type="button" class="btn" data-action="edit" aria-label="Edit ticket: Database server is out of disk space">Edit</button>
+                                <button type="button" class="btn btn--danger" data-action="delete" aria-label="Delete ticket: Database server is out of disk space">Delete</button>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="ticket" data-id="t_7">
+                            <div class="ticket__header">
+                                <h3 class="ticket__title">Password reset email never arrives</h3>
+                                <div class="badges">
+                                    <span class="badge badge--resolved">resolved</span>
+                                    <span class="badge badge--medium">medium</span>
+                                </div>
+                            </div>
+                            <p class="ticket__description">Emails were blocked by the spam filter. Sender address added to the allow list.</p>
+                            <p class="ticket__meta">Assignee: Stefan. Created: <time datetime="2026-11-18">18 Nov 2026</time></p>
+                            <div class="ticket__actions">
+                                <button type="button" class="btn" data-action="edit" aria-label="Edit ticket: Password reset email never arrives">Edit</button>
+                                <button type="button" class="btn btn--danger" data-action="delete" aria-label="Delete ticket: Password reset email never arrives">Delete</button>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="ticket" data-id="t_8">
+                            <div class="ticket__header">
+                                <h3 class="ticket__title">Replace broken monitor in meeting room</h3>
+                                <div class="badges">
+                                    <span class="badge badge--closed">closed</span>
+                                    <span class="badge badge--high">high</span>
+                                </div>
+                            </div>
+                            <p class="ticket__description">New monitor delivered and installed. Old one sent for recycling.</p>
+                            <p class="ticket__meta">Assignee: Ivana. Created: <time datetime="2026-11-17">17 Nov 2026</time></p>
+                            <div class="ticket__actions">
+                                <button type="button" class="btn" data-action="edit" aria-label="Edit ticket: Replace broken monitor in meeting room">Edit</button>
+                                <button type="button" class="btn btn--danger" data-action="delete" aria-label="Delete ticket: Replace broken monitor in meeting room">Delete</button>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="ticket" data-id="t_9">
+                            <div class="ticket__header">
+                                <h3 class="ticket__title">Shared calendar does not sync with phone</h3>
+                                <div class="badges">
+                                    <span class="badge badge--in_progress">in progress</span>
+                                    <span class="badge badge--high">high</span>
+                                </div>
+                            </div>
+                            <p class="ticket__description">Meeting invites appear on the desktop app but are missing on mobile devices.</p>
+                            <p class="ticket__meta">Assignee: Marija. Created: <time datetime="2026-11-12">12 Nov 2026</time></p>
+                            <div class="ticket__actions">
+                                <button type="button" class="btn" data-action="edit" aria-label="Edit ticket: Shared calendar does not sync with phone">Edit</button>
+                                <button type="button" class="btn btn--danger" data-action="delete" aria-label="Delete ticket: Shared calendar does not sync with phone">Delete</button>
+                            </div>
+                        </article>
+                    </li>
+                </ul>
+
+            </section>
+        </main>
+    </body>
+</html>
