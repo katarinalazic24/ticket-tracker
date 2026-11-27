@@ -1,0 +1,70 @@
+import { act } from "react";
+
+function createElement(tag, className, text){
+    const element = document.createElement(tag);
+    if(className){
+        element.className = className;
+    }
+    if(text !== undefined){
+        element.textContent = text;
+    }
+    return element;
+}
+
+//badge for status and priority
+function createBadge(value) {
+  return createElement("span", `badge badge--${value}`, value.replaceAll("_", " "));
+}
+
+function createActionButton(label, action, ticketTitle, extraClass) {
+  const button = createElement("button", `btn ${extraClass}`.trim(), label);
+  button.type = "button";
+  button.dataset.action = action;
+  button.setAttribute("aria-label", `${label} ticket: ${ticketTitle}`);
+  return button;
+}
+
+function formatDate(isoString){
+    const date = new Date(isoString);
+    if(Number.isNaN(date.getTime())){
+        return "Unknown date";
+    }
+    return date.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+export function createTicketCard(ticket){
+    const item = document.createElement("li");
+    const article = createElement("article", "ticket");
+    article.dataset.id = ticket.id;
+
+    const header = createElement("div", "ticket__header");
+    const title = createElement("h3", "ticket__title", ticket.title);
+    
+    const badges = createElement("div", "badges");
+    badges.append(createBadge(ticket.status), createBadge(ticket.priority));
+    header.append(title, badges);
+
+    const description = createElement("p", "ticket__description", ticket.description);
+    const meta = createElement("p", "ticket__meta");
+    
+    const time = document.createElement("time");
+    time.dateTime = ticket.createdAt;
+    time.textContent = formatDate(ticket.createdAt);
+    meta.append(`Assignee: ${ticket.assignee || "Unassigned"}. Created: `, time);
+
+    const actions = createElement("div", "ticket__actions");
+    actions.append(createActionButton("Edit", "edit", ticket.title, ""));
+    actions.append(createActionButton("Delete", "delete", ticket.title, "btn--danger"));
+
+    article.append(header, description, meta, actions);
+    item.append(article);
+    return item;
+} 
+
+export function renderTickets(tickets, container){
+    container.replaceChildren(...tickets.map(createTicketCard));
+}
