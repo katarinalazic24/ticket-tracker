@@ -1,5 +1,3 @@
-import { act } from "react";
-
 function createElement(tag, className, text){
     const element = document.createElement(tag);
     if(className){
