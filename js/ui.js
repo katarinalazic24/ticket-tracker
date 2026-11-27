@@ -72,7 +72,7 @@ export function getFormData(form){
         title: data.get("title"),
         description: data.get("description"),
         priority: data.get("priority"),
-        assignee: data.get(assignee)
+        assignee: data.get("assignee")
     };
 }
 
