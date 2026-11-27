@@ -20,8 +20,8 @@ export function validateTicket(data){
         errors.description = `Description must be up to ${DESCRIPTION_MAX} characters.`;
     }
 
-    if(!PRIORITIES.includes(data.priorities)){
-        errors.priorities = "Choose a valid priority";
+    if(!PRIORITIES.includes(data.priority)){
+        errors.priority = "Choose a valid priority";
     }
 
     return errors;
