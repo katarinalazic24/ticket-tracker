@@ -85,6 +85,64 @@ p{
     border-color: var(--danger);
 }
 
+.field{
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 0.75rem;
+}
+
+label{
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input, select, textarea{
+    width: 100%;
+    padding: 0.5rem 0.625rem;
+    font: inherit;
+    color: var(--text);
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+textarea{
+    resize: vertical;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"]{
+    border-color: var(--danger);
+}
+
+.field__error{
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--danger);
+}
+
+.field__error:empty{
+    display: none;
+}
+
+.form-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.btn--primary{
+    color: #ffffff;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn--primary:hover{
+    background: var(--primary-dark);
+}
+
 .ticket-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
@@ -189,6 +247,8 @@ p{
 
 @media (min-width: 768px) {
   .layout {
+    grid-template-columns: 320px 1fr;
+    align-items: start;
     padding: 1.5rem;
   }
 }
