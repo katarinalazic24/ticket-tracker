@@ -71,6 +71,7 @@ export function getFormData(form){
     return{
         title: data.get("title"),
         description: data.get("description"),
+        status: data.get("status"),
         priority: data.get("priority"),
         assignee: data.get("assignee")
     };
@@ -106,4 +107,19 @@ export function showErrors(form, errors){
     if(firstInvalid){
         firstInvalid.focus();
     }
+}
+
+export function fillForm(form, ticket){
+    form.elements.title.value = ticket.title;
+    form.elements.description.value = ticket.description;
+    form.elements.status.value = ticket.status;
+    form.elements.priority.value = ticket.priority;
+    form.elements.assignee.value = ticket.assignee;
+}
+
+export function setFormMode(form, mode){
+    const isEdit = mode === "edit";
+    form.querySelector("#status-field").hidden = !isEdit;
+    form.querySelector("#cancel-btn").hidden = !isEdit;
+    form.querySelector("#submit-btn").textContent = isEdit ? 'Update ticket' : "Save ticket";
 }
