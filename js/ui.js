@@ -9,7 +9,6 @@ function createElement(tag, className, text){
     return element;
 }
 
-//badge for status and priority
 function createBadge(value) {
   return createElement("span", `badge badge--${value}`, value.replaceAll("_", " "));
 }
@@ -65,4 +64,46 @@ export function createTicketCard(ticket){
 
 export function renderTickets(tickets, container){
     container.replaceChildren(...tickets.map(createTicketCard));
+}
+
+export function getFormData(form){
+    const data = new FormData(form);
+    return{
+        title: data.get("title"),
+        description: data.get("description"),
+        priority: data.get("priority"),
+        assignee: data.get("assignee")
+    };
+}
+
+export function clearErrors(form){
+    form.querySelectorAll(".field__error").forEach((element) => {
+        element.textContent = "";
+    });
+    form.querySelectorAll("[aria-invalid]").forEach((element) => {
+        element.removeAttribute("aria-invalid");
+    });
+}
+
+export function showErrors(form, errors){
+    clearErrors(form);
+    let firstInvalid = null;
+
+    for(const [name, message] of Object.entries(errors)){
+        const input = form.elements[name];
+        const error = form.querySelector(`#${name}-error`);
+
+        if(error){
+            error.textContent = message;
+        }
+        if(input){
+            input.setAttribute("aria-invalid", "true");
+            if(!firstInvalid){
+                firstInvalid = input;
+            }
+        }
+    }
+    if(firstInvalid){
+        firstInvalid.focus();
+    }
 }

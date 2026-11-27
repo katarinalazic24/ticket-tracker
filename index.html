@@ -12,6 +12,38 @@
             <p>Create, track and resolve tickets</p>
         </header>
         <main class="layout">
+            <section class="panel" aria-labelledby="form-title">
+                <h2 id="form-title">NEW TICKET</h2>
+                <form class="ticket-form" id="ticket-form" novalidate>
+                    <div class="field">
+                        <label for="title">Title:</label>
+                        <input type="text" id="title" name="title" aria-describedby="title-error"/>
+                        <p class="field__error" id="title-error"></p>
+                    </div>
+                    <div class="field">
+                        <label for="description">Description (optional):</label>
+                        <textarea id="description" name="description" rows="4" aria-describedby="description-error"></textarea>
+                        <p class="field__error" id="description-error"></p>
+                    </div>
+                    <div class="field">
+                        <label for="priority">Priority:</label>
+                        <select id="priority" name="priority" aria-describedby="priority-error">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                        <p class="field__error" id="priority-error"></p>
+                    </div>
+                    <div class="field">
+                        <label for="assignee">Assignee:</label>
+                        <input type="text" id="assignee" name="assignee"/>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--primary">Save ticket</button>
+                    </div>
+                </form>
+            </section>
             <section class="panel" aria-labelledby="list-title">
                 <h2 id="list-title">TICKETS</h2>
                 <ul class="ticket-list" id="ticket-list"></ul>
