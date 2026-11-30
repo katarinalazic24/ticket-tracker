@@ -123,3 +123,17 @@ export function setFormMode(form, mode){
     form.querySelector("#cancel-btn").hidden = !isEdit;
     form.querySelector("#submit-btn").textContent = isEdit ? 'Update ticket' : "Save ticket";
 }
+
+export function confirmDelete(dialog, ticketTitle){
+    dialog.querySelector("#confirm-text").textContent = `"${ticketTitle}" will be permanently deleted`;
+    dialog.returnValue = "cancel";
+
+    return new Promise((resolve) => {
+        dialog.addEventListener(
+            "close",
+            () => resolve(dialog.returnValue === "confirm"),
+            {once: true}
+        );
+        dialog.showModal();
+    });
+}

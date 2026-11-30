@@ -60,6 +60,14 @@
                 <ul class="ticket-list" id="ticket-list"></ul>
             </section>
         </main>
+        <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+            <form method="dialog">
+                <h2 id="confirm-title">Delete ticket?</h2>
+                <p id="confirm-text"></p>
+                <button value="cancel" class="btn">Cancel</button>
+                <button value="delete" class="btn btn--danger">Delete</button>
+            </form>
+        </dialog>
         <script type="module" src="js/main.js"></script>
     </body>
 </html>
