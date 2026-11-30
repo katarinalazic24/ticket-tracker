@@ -3,6 +3,8 @@ const TITLE_MAX = 100;
 const DESCRIPTION_MAX = 1000;
 const PRIORITIES = ["low", "medium", "high", "critical"];
 
+const STATUSES = ["open", "in_progress", "resolved", "closed"];
+
 export function validateTicket(data){
     const errors = {};
     const title = (data.title || "").trim();
@@ -22,6 +24,10 @@ export function validateTicket(data){
 
     if(!PRIORITIES.includes(data.priority)){
         errors.priority = "Choose a valid priority";
+    }
+
+    if(!STATUSES.includes(data.status)){
+        errors.status = "Choose a valid status";
     }
 
     return errors;
