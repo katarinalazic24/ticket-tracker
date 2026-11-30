@@ -1,16 +1,27 @@
 import { loadTickets, saveTickets } from "./storage.js";
-import { renderTickets, getFormData, showErrors, clearErrors, fillForm, setFormMode, confirmDelete } from "./ui.js";
-import { addTicket, updatedTicket, deleteTicket} from "./tickets.js";
+import { renderTickets, getFormData, showErrors, clearErrors, fillForm, setFormMode, confirmDelete, getFilters, renderCounter } from "./ui.js";
+import { addTicket, updatedTicket, deleteTicket, filterTickets, sortTickets} from "./tickets.js";
 import { validateTicket } from "./validation.js";
 
 const listContainer = document.getElementById("ticket-list");
 const form = document.getElementById("ticket-form");
 const confirmDialog = document.getElementById("confirm-dialog");
+const filtersContainer = document.getElementById("filters");
+const counter = document.getElementById("ticket-counter");
 
 let tickets = loadTickets();
 let editingId = null;
 
-renderTickets(tickets, listContainer);
+function refresh(){
+    const filters = getFilters(filtersContainer);
+    const visible = sortTickets(filterTickets(tickets, filters), filters.sort);
+
+    renderTickets(visible, listContainer);
+    renderCounter(counter, visible.length, tickets.length);
+}
+
+//renderTickets(tickets, listContainer);
+refresh();
 
 function exitEditMode(){
     editingId = null;
@@ -33,11 +44,14 @@ form.addEventListener("submit", (event) => {
     tickets = editingId ? updatedTicket(tickets, editingId, data) : addTicket(tickets, data);
 
     saveTickets(tickets);
-    renderTickets(tickets, listContainer);
+    //renderTickets(tickets, listContainer);
+    refresh();
     exitEditMode();
 });
 
 document.getElementById("cancel-btn").addEventListener("click", exitEditMode);
+
+filtersContainer.addEventListener("input", refresh);
 
 listContainer.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-action]");
@@ -67,7 +81,8 @@ listContainer.addEventListener("click", async (event) => {
 
         tickets = deleteTicket(tickets, ticket.id);
         saveTickets(tickets);
-        renderTickets(tickets, listContainer);
+        //renderTickets(tickets, listContainer);
+        refresh();
         if(editingId === ticket.id){
             exitEditMode();
         }

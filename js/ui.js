@@ -137,3 +137,16 @@ export function confirmDelete(dialog, ticketTitle){
         dialog.showModal();
     });
 }
+
+export function getFilters(container){
+    return {
+        search: container.querySelector("#filter-search").value,
+        status: container.querySelector("#filter-status").value,
+        priority: container.querySelector("#filter-priority").value,
+        sort: container.querySelector("#filter-sort").value
+    };
+}
+
+export function renderCounter(element, shown, total){
+    element.textContent = `Showing ${shown} of ${total} tickets.`; 
+}
