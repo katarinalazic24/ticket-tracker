@@ -1,10 +1,11 @@
 import { loadTickets, saveTickets } from "./storage.js";
-import { renderTickets, getFormData, showErrors, clearErrors, fillForm, setFormMode } from "./ui.js";
-import { addTicket, updatedTicket} from "./tickets.js";
+import { renderTickets, getFormData, showErrors, clearErrors, fillForm, setFormMode, confirmDelete } from "./ui.js";
+import { addTicket, updatedTicket, deleteTicket} from "./tickets.js";
 import { validateTicket } from "./validation.js";
 
 const listContainer = document.getElementById("ticket-list");
 const form = document.getElementById("ticket-form");
+const confirmDialog = document.getElementById("confirm-dialog");
 
 let tickets = loadTickets();
 let editingId = null;
@@ -38,7 +39,7 @@ form.addEventListener("submit", (event) => {
 
 document.getElementById("cancel-btn").addEventListener("click", exitEditMode);
 
-listContainer.addEventListener("click", (event) => {
+listContainer.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-action]");
     const card = event.target.closest("[data-id]");
     if(!button || !card){
@@ -56,5 +57,19 @@ listContainer.addEventListener("click", (event) => {
         fillForm(form, ticket);
         setFormMode(form, "edit");
         form.elements.title.focus();
+    }
+
+    if(button.dataset.action === "delete"){
+        const confirmed = await confirmDelete(confirmDialog, ticket.title);
+        if(!confirmed){
+            return;
+        }
+
+        tickets = deleteTicket(tickets, ticket.id);
+        saveTickets(tickets);
+        renderTickets(tickets, listContainer);
+        if(editingId === ticket.id){
+            exitEditMode();
+        }
     }
 });
