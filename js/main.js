@@ -88,3 +88,25 @@ listContainer.addEventListener("click", async (event) => {
         }
     }
 });
+
+document.addEventListener("keydown", (event) => {
+    if(event.key.toLowerCase() !== "n"){
+        return;
+    }
+
+    if(event.ctrlKey || event.metaKey || event.altKey){
+        return;
+    }
+
+    const target = event.target;
+    const isTyping = target.tagName === "INPUT" ||
+                    target.tagName === "TEXTAREA" || 
+                    target.tagName === "SELECT" || 
+                    target.isContentEditable;
+    if(isTyping || confirmDialog.open){
+        return;
+    }
+
+    event.preventDefault();
+    form.elements.title.focus();
+});

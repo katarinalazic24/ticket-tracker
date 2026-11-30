@@ -282,6 +282,19 @@ dialog h2, dialog p{
     margin: 0 0 1rem;
 }
 
+.hint{
+    font-size: 0.875rem;
+    margin: 0 0 1rem;
+}
+
+kbd{
+    border: 1px solid #999;
+    border-radius: 4px;
+    padding: 0 0 0.35rem;
+    font-family: inherit;
+    background: #f3f3f3;
+}
+
 @media (min-width: 768px) {
   .layout {
     grid-template-columns: 320px 1fr;
