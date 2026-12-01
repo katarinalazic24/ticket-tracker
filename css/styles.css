@@ -361,6 +361,22 @@ kbd{
     display: none;
 }
 
+.io-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.io-message{
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+}
+
+.io-message:empty{
+    display: none;
+}
+
 @media (min-width: 768px) {
   .layout {
     grid-template-columns: 320px 1fr;

@@ -1,9 +1,8 @@
 const TITLE_MIN = 3;
 const TITLE_MAX = 100;
 const DESCRIPTION_MAX = 1000;
-const PRIORITIES = ["low", "medium", "high", "critical"];
-
-const STATUSES = ["open", "in_progress", "resolved", "closed"];
+export const PRIORITIES = ["low", "medium", "high", "critical"];
+export const STATUSES = ["open", "in_progress", "resolved", "closed"];
 
 export function validateTicket(data){
     const errors = {};

@@ -74,6 +74,12 @@
             </section>
             <section class="panel" aria-labelledby="list-title">
                 <h2 id="list-title">TICKETS</h2>
+                <div class="io-actions">
+                    <button type="button" id="export-btn" class="btn">Export JSON</button>
+                    <button type="button" id="import-btn" class="btn">Import JSON</button> 
+                    <input type="file" id="import-input" accept="application/json,.json" hidden/>                   
+                </div>
+                <p id="io-message" class="io-message" role="status"></p>
                 <div class="filters" id="filters">
                     <div class="field">
                         <label for="filter-search">Search:</label>

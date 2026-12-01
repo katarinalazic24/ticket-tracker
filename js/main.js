@@ -1,6 +1,6 @@
 import { loadTickets, saveTickets, loadTheme, saveTheme } from "./storage.js";
-import { renderTickets, getFormData, showErrors, clearErrors, fillForm, setFormMode, confirmDelete, getFilters, renderCounter, applyTheme } from "./ui.js";
-import { addTicket, updatedTicket, deleteTicket, filterTickets, sortTickets} from "./tickets.js";
+import { renderTickets, getFormData, showErrors, clearErrors, fillForm, setFormMode, confirmDelete, getFilters, renderCounter, applyTheme, downloadJSON, showMessage } from "./ui.js";
+import { addTicket, updatedTicket, deleteTicket, filterTickets, sortTickets, importTickets} from "./tickets.js";
 import { validateTicket } from "./validation.js";
 
 const listContainer = document.getElementById("ticket-list");
@@ -9,6 +9,10 @@ const confirmDialog = document.getElementById("confirm-dialog");
 const filtersContainer = document.getElementById("filters");
 const counter = document.getElementById("ticket-counter");
 const themeToggle = document.getElementById("theme-toggle");
+const exportBtn = document.getElementById("export-btn");
+const importBtn = document.getElementById("import-btn");
+const importInput = document.getElementById("import-input");
+const ioMessage = document.getElementById("io-message");
 
 let tickets = loadTickets();
 let editingId = null;
@@ -118,4 +122,37 @@ document.addEventListener("keydown", (event) => {
 
     event.preventDefault();
     form.elements.title.focus();
+});
+
+exportBtn.addEventListener("click", () => {
+    const date = new Date().toISOString().slice(0, 10);
+    downloadJSON(`tickets-${date}.json`, tickets);
+    showMessage(ioMessage, `Exported ${tickets.length} tickets.`);
+});
+
+importBtn.addEventListener("click", () => {
+    importInput.click();
+});
+
+importInput.addEventListener("change", async () => {
+    const file = importInput.files[0];
+    if(!file){
+        return;
+    }
+    try{
+        const text = await file.text();
+        const result = importTickets(tickets, text);
+
+        if(result.error){
+            showMessage(ioMessage, result.error);
+        }else{
+            tickets = result.tickets;
+            saveTickets(tickets);
+            refresh();
+            showMessage(ioMessage, `Imported ${result.added} tickets, skipped ${result.skipped}.`);
+        }
+    }catch{
+        showMessage(ioMessage, "The file could not be read.");
+    }
+    importInput.value = "";
 });
