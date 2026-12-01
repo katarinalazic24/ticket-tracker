@@ -1,5 +1,5 @@
-import { loadTickets, saveTickets } from "./storage.js";
-import { renderTickets, getFormData, showErrors, clearErrors, fillForm, setFormMode, confirmDelete, getFilters, renderCounter } from "./ui.js";
+import { loadTickets, saveTickets, loadTheme, saveTheme } from "./storage.js";
+import { renderTickets, getFormData, showErrors, clearErrors, fillForm, setFormMode, confirmDelete, getFilters, renderCounter, applyTheme } from "./ui.js";
 import { addTicket, updatedTicket, deleteTicket, filterTickets, sortTickets} from "./tickets.js";
 import { validateTicket } from "./validation.js";
 
@@ -8,9 +8,18 @@ const form = document.getElementById("ticket-form");
 const confirmDialog = document.getElementById("confirm-dialog");
 const filtersContainer = document.getElementById("filters");
 const counter = document.getElementById("ticket-counter");
+const themeToggle = document.getElementById("theme-toggle");
 
 let tickets = loadTickets();
 let editingId = null;
+let theme = loadTheme() || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+applyTheme(theme, themeToggle);
+
+themeToggle.addEventListener("click", () => {
+    theme = theme === "dark" ? "light" : "dark";
+    applyTheme(theme, themeToggle);
+    saveTheme(theme);
+});
 
 function refresh(){
     const filters = getFilters(filtersContainer);

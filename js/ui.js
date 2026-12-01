@@ -150,3 +150,8 @@ export function getFilters(container){
 export function renderCounter(element, shown, total){
     element.textContent = `Showing ${shown} of ${total} tickets.`; 
 }
+
+export function applyTheme(theme, button){
+    document.documentElement.dataset.theme = theme;
+    button.setAttribute("aria-pressed", String(theme === "dark"));
+}
