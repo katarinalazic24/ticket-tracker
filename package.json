@@ -1,0 +1,25 @@
+{
+  "name": "ticket-tracker",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Ticket management web app built with plain HTML, CSS and JavaScript (no framework or libraries). Tickets can be created, viewed, edited, deleted, filtered and searched. Data is stored in localStorage, so it persists after a page refresh.",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/katarinalazic24/ticket-tracker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/katarinalazic24/ticket-tracker/issues"
+  },
+  "homepage": "https://github.com/katarinalazic24/ticket-tracker#readme",
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

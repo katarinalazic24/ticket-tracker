@@ -78,7 +78,7 @@ function normalizeComments(value){
     }
     return value.filter((c) => typeof c === "object" && c !== null && typeof c.text === "string" && c.text.trim() !== "").map((c) => ({
         text: c.text.trim().slice(0, 500),
-        author: typeof c.author === "string" && c.author.trim() !== "" ? c.author.trim() : "Annonymous",
+        author: typeof c.author === "string" && c.author.trim() !== "" ? c.author.trim() : "Anonymous",
         date: isValidDate(c.date) ? c.date : new Date().toISOString()
     }));
 }
@@ -147,7 +147,7 @@ export function importTickets(existing, text){
 export function addComment(tickets, ticketId, data){
     const comment = {
         text: data.text.trim(),
-        author: (data.author || "").trim() || "Annonymous",
+        author: (data.author || "").trim() || "Anonymous",
         date: new Date().toISOString()
     };
     return tickets.map((ticket) => {
