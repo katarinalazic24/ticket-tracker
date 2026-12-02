@@ -1,3 +1,5 @@
+import { PRIORITIES, STATUSES } from "./validation.js";
+
 function generateId(){
     return `t_${Date.now()}_${Math.random().toString(36).slice(2,6)}`;
 }
@@ -10,6 +12,7 @@ export function addTicket(tickets, data){
         status: "open",
         priority: data.priority,
         assignee: (data.assignee || "").trim(),
+        comments: [],
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
     };
@@ -63,4 +66,94 @@ export function sortTickets(tickets, sortBy){
         sorted.sort(byNewest);
     }
     return sorted;
+}
+
+function isValidDate(value){
+    return typeof value === "string" && !Number.isNaN(new Date(value).getTime());
+}
+
+function normalizeComments(value){
+    if(!Array.isArray(value)){
+        return [];
+    }
+    return value.filter((c) => typeof c === "object" && c !== null && typeof c.text === "string" && c.text.trim() !== "").map((c) => ({
+        text: c.text.trim().slice(0, 500),
+        author: typeof c.author === "string" && c.author.trim() !== "" ? c.author.trim() : "Anonymous",
+        date: isValidDate(c.date) ? c.date : new Date().toISOString()
+    }));
+}
+
+function normalizeImportedTicket(item){
+    if(typeof item !== "object" || item === null){
+        return null;
+    }
+
+    const title = typeof item.title === "string" ? item.title.trim() : "";
+    if(title.length < 3 || title.length > 100){
+        return null;
+    }
+    if(!STATUSES.includes(item.status) || !PRIORITIES.includes(item.priority)){
+        return null;
+    }
+
+    const now = new Date().toISOString();
+    const createdAt = isValidDate(item.createdAt) ? item.createdAt : now;
+
+    return {
+        id: typeof item.id === "string" && item.id !== "" ? item.id : generateId(),
+        title,
+        description: typeof item.description === "string" ? item.description.trim().slice(0, 1000) : "",
+        status: item.status,
+        priority: item.priority,
+        assignee: typeof item.assignee === "string" ? item.assignee.trim() : "",
+        comments: normalizeComments(item.comments),
+        createdAt,
+        updatedAt: isValidDate(item.updatedAt) ? item.updatedAt : createdAt
+    };
+}
+
+export function importTickets(existing, text){
+    let parsed;
+    try{
+        parsed = JSON.parse(text);
+    }catch{
+        return { error: "The file is not valid JSON."};
+    }
+
+    if(!Array.isArray(parsed)){
+        return { error: "The file must contain a list of tickets."};
+    }
+    const knownIds = new Set(existing.map((ticket) => ticket.id));
+    const added = [];
+    let skipped = 0;
+    
+    for(const item of parsed){
+        const ticket = normalizeImportedTicket(item);
+        if(!ticket || knownIds.has(ticket.id)){
+            skipped++;
+            continue;
+        }
+        knownIds.add(ticket.id);
+        added.push(ticket);
+    }
+
+    return{
+        tickets: [...added, ...existing],
+        added: added.length,
+        skipped
+    };
+}
+
+export function addComment(tickets, ticketId, data){
+    const comment = {
+        text: data.text.trim(),
+        author: (data.author || "").trim() || "Anonymous",
+        date: new Date().toISOString()
+    };
+    return tickets.map((ticket) => {
+        if(ticket.id !== ticketId){
+            return ticket;
+        }
+        return {...ticket, comments: [...(ticket.comments || []), comment]};
+    });
 }
