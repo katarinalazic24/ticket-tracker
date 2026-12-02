@@ -54,6 +54,8 @@ export function createTicketCard(ticket){
     meta.append(`Assignee: ${ticket.assignee || "Unassigned"}. Created: `, time);
 
     const actions = createElement("div", "ticket__actions");
+    const commentCount = (ticket.comments || []).length;
+    actions.append(createActionButton(`Comments (${commentCount})`, "comments", ticket.title, ""));
     actions.append(createActionButton("Edit", "edit", ticket.title, ""));
     actions.append(createActionButton("Delete", "delete", ticket.title, "btn--danger"));
 
@@ -170,4 +172,38 @@ export function downloadJSON(filename, data){
 
 export function showMessage(element, text){
     element.textContent = text;
+}
+
+function createCommentItem(comment){
+    const item = createElement("li", "comment");
+    const meta = createElement("p", "comment__meta");
+    const time = document.createElement("time");
+    time.dateTime = comment.date;
+    time.textContent = formatDate(comment.date);
+    meta.append(`${comment.author}, `, time);
+
+    const text = createElement("p", "comment__text", comment.text);
+    item.append(meta, text);
+
+    return item;
+}
+
+export function renderComments(dialog, ticket){
+    dialog.querySelector("#comments-title").textContent = `Comments: ${ticket.title}`;
+    const list = dialog.querySelector("#comments-list");
+    const comments = ticket.comments || [];
+
+    if(comments.length === 0){
+        list.replaceChildren(createElement("li", "comment", "No comments yet."));
+        return;
+    }
+    list.replaceChildren(...comments.map(createCommentItem));
+}
+
+export function getCommentData(form){
+    const data = new FormData(form);
+    return{
+        text: data.get("text"),
+        author: data.get("author")
+    };
 }

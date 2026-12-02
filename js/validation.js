@@ -3,6 +3,7 @@ const TITLE_MAX = 100;
 const DESCRIPTION_MAX = 1000;
 export const PRIORITIES = ["low", "medium", "high", "critical"];
 export const STATUSES = ["open", "in_progress", "resolved", "closed"];
+const COMMENT_MAX = 500;
 
 export function validateTicket(data){
     const errors = {};
@@ -29,5 +30,17 @@ export function validateTicket(data){
         errors.status = "Choose a valid status";
     }
 
+    return errors;
+}
+
+export function validateComment(data){
+    const errors = {};
+    const text = (data.text || "").trim();
+
+    if(text.length === 0){
+        errors.text = "Comment is required";
+    }else if(text.length > COMMENT_MAX){
+        errors.text = `Comment must be up to ${COMMENT_MAX} characters.`;
+    }
     return errors;
 }

@@ -1,7 +1,7 @@
 import { loadTickets, saveTickets, loadTheme, saveTheme } from "./storage.js";
-import { renderTickets, getFormData, showErrors, clearErrors, fillForm, setFormMode, confirmDelete, getFilters, renderCounter, applyTheme, downloadJSON, showMessage } from "./ui.js";
-import { addTicket, updatedTicket, deleteTicket, filterTickets, sortTickets, importTickets} from "./tickets.js";
-import { validateTicket } from "./validation.js";
+import { renderTickets, getFormData, showErrors, clearErrors, fillForm, setFormMode, confirmDelete, getFilters, renderCounter, applyTheme, downloadJSON, showMessage, renderComments, getCommentData } from "./ui.js";
+import { addTicket, updatedTicket, deleteTicket, filterTickets, sortTickets, importTickets, addComment} from "./tickets.js";
+import { validateTicket, validateComment } from "./validation.js";
 
 const listContainer = document.getElementById("ticket-list");
 const form = document.getElementById("ticket-form");
@@ -13,11 +13,14 @@ const exportBtn = document.getElementById("export-btn");
 const importBtn = document.getElementById("import-btn");
 const importInput = document.getElementById("import-input");
 const ioMessage = document.getElementById("io-message");
+const commentsDialog = document.getElementById("comments-dialog");
+const commentForm = document.getElementById("comment-form");
 
 let tickets = loadTickets();
 let editingId = null;
 let theme = loadTheme() || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 applyTheme(theme, themeToggle);
+let commentingId = null;
 
 themeToggle.addEventListener("click", () => {
     theme = theme === "dark" ? "light" : "dark";
@@ -100,6 +103,14 @@ listContainer.addEventListener("click", async (event) => {
             exitEditMode();
         }
     }
+
+    if(button.dataset.action === "comments"){
+        commentingId = ticket.id;
+        commentForm.reset();
+        clearErrors(commentForm);
+        renderComments(commentsDialog, ticket);
+        commentsDialog.showModal();
+    }
 });
 
 document.addEventListener("keydown", (event) => {
@@ -116,7 +127,7 @@ document.addEventListener("keydown", (event) => {
                     target.tagName === "TEXTAREA" || 
                     target.tagName === "SELECT" || 
                     target.isContentEditable;
-    if(isTyping || confirmDialog.open){
+    if(isTyping || confirmDialog.open || commentsDialog.open){
         return;
     }
 
@@ -155,4 +166,28 @@ importInput.addEventListener("change", async () => {
         showMessage(ioMessage, "The file could not be read.");
     }
     importInput.value = "";
+});
+
+commentForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = getCommentData(commentForm);
+    const errors = validateComment(data);
+
+    if(Object.keys(errors).length > 0){
+        showErrors(commentForm, errors);
+        return;
+    }
+
+    tickets = addComment(tickets, commentingId, data);
+    saveTickets(tickets);
+    refresh();
+    renderComments(commentsDialog, tickets.find((t) => t.id === commentingId));
+
+    commentForm.reset();
+    clearErrors(commentForm);
+    commentForm.elements.text.focus();
+});
+
+document.getElementById("comments-close").addEventListener("click", () => {
+    commentsDialog.close();
 });

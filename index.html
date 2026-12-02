@@ -126,6 +126,25 @@
                 <button value="confirm" class="btn btn--danger">Delete</button>
             </form>
         </dialog>
+        <dialog id="comments-dialog" aria-labelledby="comments-title">
+            <h2 id="comments-title">Comments</h2>
+            <ul id="comments-list" class="comments-list"></ul>
+            <form id="comment-form" novalidate>
+                <div class="field">
+                    <label for="comments-author">Name (optional):</label>
+                    <input type="text" id="comments-author" name="author"/>
+                </div>
+                <div class="field">
+                    <label for="comment-text">Comment:</label>
+                    <textarea id="comment-text" name="text" rows="3" aria-describedby="text-error"></textarea>
+                    <p class="field__error" id="text-error"></p>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn--primary">Add comment</button>
+                    <button type="button" class="btn" id="comments-close">Close</button>
+                </div>
+            </form>
+        </dialog>
         <script type="module" src="js/main.js"></script>
     </body>
 </html>

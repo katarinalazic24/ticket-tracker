@@ -12,6 +12,7 @@ export function addTicket(tickets, data){
         status: "open",
         priority: data.priority,
         assignee: (data.assignee || "").trim(),
+        comments: [],
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
     };
@@ -71,6 +72,17 @@ function isValidDate(value){
     return typeof value === "string" && !Number.isNaN(new Date(value).getTime());
 }
 
+function normalizeComments(value){
+    if(!Array.isArray(value)){
+        return [];
+    }
+    return value.filter((c) => typeof c === "object" && c !== null && typeof c.text === "string" && c.text.trim() !== "").map((c) => ({
+        text: c.text.trim().slice(0, 500),
+        author: typeof c.author === "string" && c.author.trim() !== "" ? c.author.trim() : "Annonymous",
+        date: isValidDate(c.date) ? c.date : new Date().toISOString()
+    }));
+}
+
 function normalizeImportedTicket(item){
     if(typeof item !== "object" || item === null){
         return null;
@@ -94,6 +106,7 @@ function normalizeImportedTicket(item){
         status: item.status,
         priority: item.priority,
         assignee: typeof item.assignee === "string" ? item.assignee.trim() : "",
+        comments: normalizeComments(item.comments),
         createdAt,
         updatedAt: isValidDate(item.updatedAt) ? item.updatedAt : createdAt
     };
@@ -129,4 +142,18 @@ export function importTickets(existing, text){
         added: added.length,
         skipped
     };
+}
+
+export function addComment(tickets, ticketId, data){
+    const comment = {
+        text: data.text.trim(),
+        author: (data.author || "").trim() || "Annonymous",
+        date: new Date().toISOString()
+    };
+    return tickets.map((ticket) => {
+        if(ticket.id !== ticketId){
+            return ticket;
+        }
+        return {...ticket, comments: [...(ticket.comments || []), comment]};
+    });
 }

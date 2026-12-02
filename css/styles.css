@@ -377,6 +377,45 @@ kbd{
     display: none;
 }
 
+#comments-dialog{
+    width: min(520px, calc(100% - 2rem));
+    max-width: none;
+}
+
+#comment-form .field,
+#comment-form .form-actions{
+    flex-basis: 100%;
+}
+
+.comments-list{
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+    max-height: 40vh;
+    overflow-y: auto;
+}
+
+.comment{
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.comment__meta{
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.comment__text{
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.ticket__actions{
+    flex-wrap: wrap;
+}
+
 @media (min-width: 768px) {
   .layout {
     grid-template-columns: 320px 1fr;
